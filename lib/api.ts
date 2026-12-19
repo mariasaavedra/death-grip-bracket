@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { ADMIN_PIN, readCookie, SESSION_COOKIE, verifySessionToken } from './auth.ts';
+import { readCookie, SESSION_COOKIE, verifySessionToken } from './auth.ts';
 import { ApiError } from './tournament/types.ts';
 import { isVoterId } from './tournament/votes.ts';
 import type { TournamentState } from './tournament/types.ts';
@@ -8,8 +8,13 @@ export function getDb(): D1Database {
   return env.DB;
 }
 
+/** The admin PIN Worker secret. Undefined when unset, which makes every auth check fail closed. */
+export function getAdminPin(): string | undefined {
+  return (env as unknown as { ADMIN_PIN?: string }).ADMIN_PIN;
+}
+
 export async function isAdmin(cookieHeader: string | null | undefined): Promise<boolean> {
-  return verifySessionToken(readCookie(cookieHeader, SESSION_COOKIE), ADMIN_PIN);
+  return verifySessionToken(readCookie(cookieHeader, SESSION_COOKIE), getAdminPin());
 }
 
 const NO_STORE = { 'Cache-Control': 'no-store' };

@@ -1,11 +1,11 @@
 import { seedTournament } from '../lib/tournament/seed.ts';
-import { D1_DATABASE_ID } from '../lib/tournament/constants.ts';
+import { databaseId } from './env.ts';
 import { remoteD1 } from './d1-cli.ts';
 
 // Writes to the REMOTE database, so it only runs when explicitly confirmed.
 const args = process.argv.slice(2);
 if (!args.includes('--confirm-remote')) {
-  console.error(`Refusing to seed remote D1 (${D1_DATABASE_ID}). Re-run with --confirm-remote.`);
+  console.error(`Refusing to seed remote D1 (${databaseId()}). Re-run with --confirm-remote.`);
   process.exit(1);
 }
 

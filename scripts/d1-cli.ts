@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { D1_DATABASE_ID } from '../lib/tournament/constants.ts';
+import { databaseId } from './env.ts';
 
 export const LOCAL_STATE_DIR = '.local-state';
 
@@ -17,7 +17,7 @@ function raw(target: Target, sql: string, params: unknown[]): RawResult {
   const where = target === 'local' ? ['--local', '--persist-to', LOCAL_STATE_DIR] : [];
   const out = execFileSync(
     'npx',
-    ['cf', 'd1', 'raw', D1_DATABASE_ID, ...where, '--sql', sql, ...params.map((p) => `--params=${p}`)],
+    ['cf', 'd1', 'raw', databaseId(), ...where, '--sql', sql, ...params.map((p) => `--params=${p}`)],
     {
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,

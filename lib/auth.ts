@@ -1,5 +1,5 @@
-// Server-only (never imported by client components). Change this before the event.
-export const ADMIN_PIN = '6991';
+// Server-only (never imported by client components). The admin PIN is the Worker secret `ADMIN_PIN`
+// (`.dev.vars` locally, `cf workers secrets update ADMIN_PIN` in production); it is never in source.
 export const SESSION_COOKIE = 'dg_session';
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 

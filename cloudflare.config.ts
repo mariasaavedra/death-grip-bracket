@@ -1,4 +1,8 @@
+import { existsSync } from "node:fs";
 import { bindings, defineConfig, defineWorker } from "cf/config";
+
+// The D1 id lives in .env (gitignored), not in source. Local dev works without it.
+if (existsSync(".env")) process.loadEnvFile(".env");
 
 export default defineConfig({
   worker: defineWorker({
@@ -16,7 +20,7 @@ export default defineConfig({
       IMAGES: bindings.images(),
       DB: bindings.d1({
         name: "death-grip-bracket-db",
-        id: "e5e9a5e2-46c6-4d7e-be0b-a273bd4a7345",
+        id: process.env.D1_DATABASE_ID ?? "local-placeholder",
       }),
     },
   }),
